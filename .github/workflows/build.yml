@@ -8,6 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q GlassMusic-source.zip
+      - name: Fix missing import
+        run: |
+          F=GlassMusic/app/src/main/java/com/yassa/glassmusic/ui/MainScreen.kt
+          grep -q "saveable.rememberSaveable" $F || sed -i '1a import androidx.compose.runtime.saveable.rememberSaveable' $F
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
